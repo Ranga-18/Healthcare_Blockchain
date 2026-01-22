@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/style.css" type="text/css">
+        <SCRIPT type="text/javascript">
+	window.history.forward();
+	function noBack() { window.history.forward(); }
+</SCRIPT>
+</head>
+
+
+<body onload="noBack();" onpageshow="if (event.persisted) noBack();" onunload="">
+
+
+    
+	<div id="header">
+            <center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li class="selected">
+				<a href="/index">Home</a>
+			</li>
+			<li>
+				<a href="/adminpage">Admin</a>
+			</li>
+			<li>
+				<a href="/userpage">User</a>
+			</li>
+			<li>
+				<a href="/patientlogin">Patient Login</a>
+			</li>
+			<li>
+				<a href="/emlogin">Emergency</a>
+			</li>
+			<li>
+				<a href="/clogin">Caretaker</a>
+			</li>
+                       
+                        
+
+		</ul>
+	</div>
+	<div id="section">
+		{%if msg%}
+		<h3> {{msg}} </h3>
+	 {%endif%}
+	</div>
+	<div id="featured">
+            <div style="font: 24px; color: black">
+			Abstract— An electronic health (e-health) record system is a novel application that will bring great convenience in healthcare. The privacy and security of the sensitive personal information are the major concerns of the users, which could hinder further development and widely adoption of the systems. The searchable encryption (SE) scheme is a technology to incorporate security protection and favorable operability functions together, which can play an important role in the e-health record system. In this paper, we introduce a novel cryptographic primitive named as Secure Sharing of Healthcare Record Using Blockchain proxy reencryption function (Re-dtPECK), which is a kind of a time-dependent SE scheme. It could enable patients to delegate partial access rights to others to operate search functions over their records in a limited time period. The length of the time period for the delegatee to search and decrypt the delegator’s encrypted documents can be controlled. Moreover, the delegatee could be automatically deprived of the access and search authority after a specified period of effective time. It can also support the conjunctive keywords search and resist the keyword guessing attacks. By the solution, only the designated tester is able to test the existence of certain keywords. We formulate a system model and a security model for the proposed Re-dtPECK scheme to show that it is an efficient scheme proved secure in the standard model. The comparison and extensive simulations demonstrate that it has a low computation and storage overhead.
+		</div>
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

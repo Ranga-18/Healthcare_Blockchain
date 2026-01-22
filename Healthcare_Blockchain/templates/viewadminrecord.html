@@ -1,0 +1,144 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+    <style>
+        .table-container {
+          overflow-x: auto; /* Enables horizontal scroll */
+          white-space: nowrap; /* Prevents table from wrapping */
+        }</style> 
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li >
+				<a href="adminhomepage">owner Home</a>
+			</li>
+			<li>
+				<a href="fileuploadpage">Add Patients</a>
+			</li>
+			<li>
+				<a href="viewfilepage">View Patients</a>
+			</li>
+                       
+                        <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+            <img src="/static/images/up4.jpg" style="height: 320px; width: 920px" alt="">
+            {%if msg%}
+            <h3> {{msg}} </h3>
+         {%endif%}
+			<h2>Patient's Details!!</h2>
+                        
+							{%if res%}
+							<div class="table-container">
+							<table border="2" style="overflow-x: scroll;">
+                               
+                                <th>
+                                    <tr>
+                                    <td>Patient ID</td>
+                                    <td>Patient name</td>
+                                    <td>Date of Birth</td>
+                                    <td>Gender</td>
+                                    <td>Blood group</td>
+                                    <td>AADHAR number</td>
+                                    <td>Mobile number</td>
+                                    <td>Email id of patient</td>
+                                    <td>Father name</td>
+                                    <td>Mother name</td>
+                                    <td>Marital status</td>
+                                    <td>Spouse Name</td>
+                                    <td>Qualification</td>
+                                    <td>Occupation</td>
+                                    <td>Diet</td>
+                                    <td>Address</td>
+                                    <td>Takecarer Email</td>
+                                    <td>Date of Registeration</td>
+                                    <td>date and time of assessment</td>
+                                    <td>Hospital Name</td>
+                                    <td>Hospital id number</td>
+                                    <td>Doctor Name</td>
+                                    
+                                    <td>Doctor Id Number</td>
+                                    <td>Billing Type</td>
+                                    <td>Patient Type</td>
+                                    <td>Patient/ Guardian consent</td>
+                                    <td>Chief Complaints of Patient</td>
+                                    <td>Clinical History</td>
+                                    <td>Uploaded Date</td>
+                                    </tr>
+                                </th>
+                                <tbody>
+                                <tr>
+                                    <td>{{res[0]}}</td>
+                                    <td>{{res[1]}}</td>
+                                    <td>{{res[2]}}</td>
+                                    <td>{{res[3]}}</td>
+                                    <td>{{res[4]}}</td>
+                                    <td>{{res[5]}}</td>
+                                    <td>{{res[6]}}</td>
+                                    <td>{{res[7]}}</td>
+                                    <td>{{res[8]}}</td>
+                                    <td>{{res[9]}}</td>
+                                    <td>{{res[10]}}</td>
+                                    <td>{{res[11]}}</td>
+                                    <td>{{res[12]}}</td>
+                                    <td>{{res[13]}}</td>
+                                    <td>{{res[14]}}</td>
+                                    <td>{{res[15]}}</td>
+                                    <td>{{res[16]}}</td>
+                                    <td>{{res[17]}}</td>
+                                    <td>{{res[18]}}</td>
+                                    <td>{{res[19]}}</td>
+                                    <td>{{res[20]}}</td>
+                                    <td>{{res[21]}}</td>
+                                    <td>{{res[22]}}</td>
+                                    <td>{{res[23]}}</td>
+                                    <td>{{res[24]}}</td>
+                                    <td>{{res[25]}}</td>
+                                    <td>{{res[26]}}</td>
+                                    <td>{{res[27]}}</td>
+                                    <td>{{res[28]}}</td>
+                                </tr>
+                            </tbody>
+                            </table>
+                            {%endif%}
+			
+                        
+		</div>
+    </div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

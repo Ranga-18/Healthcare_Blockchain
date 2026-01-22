@@ -1,0 +1,113 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+    <style>
+        .table-container {
+          overflow-x: auto; /* Enables horizontal scroll */
+          white-space: nowrap; /* Prevents table from wrapping */
+        }</style> 
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li class="selected">
+				<a href="#">Home</a>
+			</li>
+			
+			<li>
+				<a href="searchdocpage">Search</a>
+			</li>
+            <li>
+				<a href="downloadpage">Download</a>
+			</li>
+                        <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+            <img src="/static/images/o2.jpg" style="height: 320px; width: 920px" alt="">
+            {%if msg%}
+            <h3> {{msg}} </h3>
+         {%endif%}
+			<h2>Patient's Details!!</h2>
+                        
+				
+    {%if table_data%}
+    <h3>General Examination</h3>
+    <div class="table-container">
+        <table border="2" style="overflow-x: scroll;">
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Height</th>
+                    <th>Weight</th>
+                    <th>Temperature</th>
+                    <th>Pulse Rate</th>
+                    <th>Blood Pressure</th>
+                    <th>Respiratory Rate</th>
+                    <th>Built</th>
+                    <th>Gait</th>
+                    <th>Eye</th>
+                    <th>Nose</th>
+                    <th>Lips</th>
+                    <th>Others</th>
+                    <th>Systemic Examination</th>
+                    <th>Investigations</th>
+                    <th>Diagnosis</th>
+                    <th>Treatment</th>
+                    <th>Prescription</th>
+                    <th>Admitted on</th>
+                    <th>Discharged on</th>
+                    <th>Follow up advice</th>
+                    <th>Total Expenses</th>
+                    <th>Uploaded Date</th>
+                    <th>Uploaded By</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table_data %}
+                    <tr>
+                        {% for item in row %}
+                            <td>{{ item }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {%endif%}
+    
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

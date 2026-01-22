@@ -1,0 +1,14 @@
+# Node
+hello-eth/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Frontend builds
+dist/
+build/
+
+# OS files
+.DS_Store

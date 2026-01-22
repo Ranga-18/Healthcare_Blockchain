@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			
+			<li>
+				<a href="viewemrecord">View Record</a>
+			</li>
+			
+                       
+                        <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+                    <img src="/static/images/o2.jpg" style="height: 400px; width: 920px" alt="">
+					{%if msg%}
+					<h3> {{msg}} </h3>
+				 {%endif%}
+			<form name="form" action="erequest" method="post">
+                <label for="Patient ID"> <span>Patient ID*</span>
+                    <select name="pid">
+                        {%for i in pid%}
+                        <option value="{{i}}">{{i}}</option>
+                        {%endfor%}
+                    </select>
+                    <label for="State"> <span>Email id of patient</span>
+                        <input type="email" name="email" placeholder="Your Email id" required="" id="email">
+    </label>
+                    <input type="submit" value="" id="submit">
+                </label>
+
+            </form>
+                        
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

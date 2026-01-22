@@ -1,0 +1,229 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li >
+				<a href="adminhomepage">owner Home</a>
+			</li>
+			<li>
+				<a href="fileuploadpage">Add Patients</a>
+			</li>
+			<li>
+				<a href="viewfilepage">View Patients</a>
+			</li>
+                       
+                        <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+            <img src="/static/images/up4.jpg" style="height: 320px; width: 920px" alt="">
+			{%if msg%}
+			<h3> {{msg}} </h3>
+		 {%endif%}
+			<h2>Enter the Patient's Details!!</h2>
+                        
+							
+							
+							<form action="UploadAction" method="post">
+								<h3>Common information</h3>
+								<label for="Patient ID"> <span>Patient ID*</span>
+									<input type="text" name="pid" placeholder="Patient Id" required="" id="Patientname"  pattern="[0-9]*">
+				</label>
+								<label for="Patient name"> <span>Patient name*</span>
+									<input type="text" name="pname" placeholder="Patient name" required="" id="Patientname"  pattern="[a-z]*">
+				</label>
+				<label for="Date of Birth"> <span>Date of Birth*</span>
+									<input type="date" name="dob" required="" id="dob">
+				</label>
+				<label for="Gender"> <span>Gender*</span>
+									<input type="radio" value="Male" name="gen"  required="" id="gen">Male <br>
+									<input type="radio" value="Female" name="gen"  required="" id="gen">Female
+	
+				</label>
+						  
+								<label for="BloodGroup"> <span>Blood group</span>
+									<select name="bg">
+										<option value="O+ve">O+ve</option>
+										<option value="O-ve">O-ve</option>
+										<option value="A+ve">A+ve</option>
+										<option value="A-ve">A-ve</option>
+										<option value="B+ve">B+ve</option>
+										<option value="B-ve">B-ve</option>
+										<option value="AB+ve">AB+ve</option>
+										<option value="AB-ve">AB-ve</option>
+									</select>
+				</label>
+								<label for="aadharnumber"> <span>AADHAR number</span>
+									<input type="text" name="aadharnumber" placeholder="AADHAR number" required="" id="aadharnumber"/>
+									<span>
+								</label>
+								<label for="mono"> <span>Mobile number</span>
+									<input type="text" name="mono" placeholder="Mobile number" required="" id="mobileneumber" pattern="[6789][0-9]{9}"/>
+									<span>
+								</label>
+				</label
+								<label for="State"> <span>Email id of patient</span>
+									<input type="email" name="state" placeholder="Email id of patient" required="" id="email">
+				</label>
+								<label for="firstName"> <span>Father name</span>
+									<input type="text" name="fathername" placeholder="Father name" required="" id="firstName">
+				</label>
+				<label for="firstName"> <span>Mother name</span>
+					<input type="text" name="mothername" placeholder="Mother name" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Marital status</span>
+		<input type="radio" name="marriage" value="Single" required="" id="firstName">Single<br>
+		<input type="radio" name="marriage" value="Married" required="" id="firstName">Married
+		
+	</label>
+	<label for="firstName"> <span>Spouse Name</span>
+		<input type="text" name="spousename" placeholder="Spouse Name" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Qualification</span>
+		<input type="text" name="qualification" placeholder="Qualification" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Occupation</span>
+		<input type="text" name="occupation" placeholder="Occupation" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Diet</span>
+		<input type="text" name="diet" placeholder="Diet" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Address</span>
+		<input type="text" name="addr" placeholder="Address" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Takecarer Email</span>
+		<input type="text" name="taddr" placeholder="Takecarer Email" required="" id="firstName">
+	</label>
+	<label for="Date of Registeration"> <span>Date of Registeration*</span>
+		<input type="date" name="dor" required="" id="dob">
+	</label>
+	<h3>Clinical Assessment on the Day of visit</h3>
+	<label for="date and time of assessment"> <span>date and time of assessment*</span>
+		<input type="date" name="doa" required="" id="dob">
+	</label>
+	<label for="firstName"> <span>Hospital Name</span>
+		<input type="text" name="hname" placeholder="Hospital Name" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Hospital id number</span>
+		<input type="text" name="hidno" placeholder="Hospital id number" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Doctor Name</span>
+		<input type="text" name="dname" placeholder="Doctor Name" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Doctor Qualification</span>
+		<input type="text" name="dquali" placeholder="Doctor Qualification" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Doctor Id Number</span>
+		<input type="text" name="didno" placeholder="Doctor Id Number" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Billing Type</span>
+		<input type="radio" name="btype" value="insurance" required="" id="firstName"/>Insurance </br>
+		<input type="radio" name="btype" value="cash" required="" id="firstName"/>Cash </br>
+	</label>
+	<label for="firstName"> <span>Patient Type</span>
+		<input type="radio" name="ptype" value="Outpatient" required="" id="firstName"/>outpatient </br>
+		<input type="radio" name="ptype" value="Inpatient" required="" id="firstName"/>Inpatient </br>
+		<input type="radio" name="ptype" value="Medicolegalcase" required="" id="firstName"/>Medico legal case </br>
+		<input type="radio" name="ptype" value="nonMedicolegalcase" required="" id="firstName"/>Non Medico legal case</br>
+	</label>
+	<label for="firstName"> <span>Patient/ Guardian consent</span>
+		<input type="text" name="pc" placeholder="Patient/ Guardian consent" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Chief Complaints of Patient</span>
+		<input type="text" name="ccp" placeholder="Chief Complaints of Patient" required="" id="firstName">
+	</label>
+	<label for="firstName"> <span>Clinical History</span>
+		<input type="text" name="ch" placeholder="Clinical History" required="" id="firstName">
+	</label>
+	<h3>General Examination</h3>
+	<label for="firstName"> <span>Height</span>
+		<input type="text" name="height" placeholder="Height"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Weight</span>
+		<input type="text" name="weight" placeholder="Weight"  id="firstName"readonly>
+	</label>
+	<label for="firstName"> <span>Temperature</span>
+		<input type="text" name="temperature" placeholder="temperature"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Pulse Rate</span>
+		<input type="text" name="pulserate" placeholder="Pulse Rate"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Blood Pressure</span>
+		<input type="text" name="bloodpressure" placeholder="Blood Pressure"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Respiratory Rate</span>
+		<input type="text" name="respiratoryrate" placeholder="Respiratory Rate"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>local examination:(built, gait, eye, nose, face, lips, others)</span>
+		<input type="text" name="localexamination" placeholder="Local Examination"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Systemic Examination</span>
+		<input type="text" name="systemicexamination" placeholder="Systemic Examination"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Investigations</span>
+		<input type="text" name="investigations" placeholder="Investigations"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Diagnosis</span>
+		<input type="text" name="diagnosis" placeholder="Diagnosis"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Treatment</span>
+		<input type="text" name="treatment" placeholder="Treatment"  id="firstName" readonly>
+	</label>
+	<label for="firstName"> <span>Prescription</span>
+		<input type="text" name="prescription" placeholder="Prescription"  id="firstName" readonly>
+	</label>
+	<label for="Admitted on"> <span>Admitted on*</span>
+		<input type="datetime" name="doa"  id="dob" readonly>
+	</label>
+	<label for="Discharged on"> <span>Discharged on*</span>
+		<input type="datetime" name="dod"  id="dob" readonly>
+	</label>
+	<label for="Discharged on"> <span>Follow up advice*</span>
+		<input type="text" name="advice" placeholder="Follow up advice"  id="firstName" readonly>
+	</label>
+	<label for="Total Expanses"> <span>Total Expanses*</span>
+		<input type="text" name="totexp" placeholder="Total Expanses"  id="firstName" readonly>
+	</label>
+				<input type="submit" value="" id="submit">
+			</form>
+			
+                        
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

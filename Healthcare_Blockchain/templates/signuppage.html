@@ -1,0 +1,111 @@
+
+
+<!DOCTYPE HTML>
+
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+        <script type="text/javascript" src="http://code.jquery.com/jquery-1.8.2.js"></script>
+<script type="text/javascript">
+$(function() {
+$('#submit').click(function() {
+var param1 = new Date();
+var ddate = $('#dob').val();
+
+var date1 = new Date(ddate);
+var date2 = new Date();
+if (date1 > date2) {
+alert('Please Enter Date less  than Current Date time');
+$('#dob').focus();
+return false;
+}
+})
+})
+</script>
+</head>
+<body>
+       
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			
+			<li>
+				<a href="userpage">Back</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+        
+		<div class="content">
+                    <img src="/static/images/reg.jpg" style="height: 320px; width: 920px" alt="">
+			<h2>Registration</h2>
+           {%if msg%}
+           <h3> {{msg}} </h3>
+        {%endif%}
+                        <form action="SignupAction" method="post">
+					<label for="firstName"> <span>First name*</span>
+                                    <input type="text" name="first" placeholder="First Name" required="" id="firstName"  pattern="[a-z]*">
+				</label>
+				<label for="lastName"> <span>Last name*</span>
+                                    <input type="text" name="last" placeholder="Last Name" required="" id="lastName"  pattern="[a-z]*">
+				</label>
+				<label for="email"> <span>Email*</span>
+                                    <input type="email" name="email" placeholder="Email" required="" id="email">
+				</label>
+                          
+                                <label for="uname"> <span>User Name</span>
+                                    <input type="text" name="uname" placeholder="User Name" required="" id="email"  pattern="[a-z]*">
+				</label>
+                                <label for="password"> <span>Password</span>
+                                    <input type="password" name="pass" placeholder="Password" required="" id="pass" pattern="(?=^.{6,}$)((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$">
+                                    <span><sub>Password (UpperCase, LowerCase, Number/SpecialChar and min 6 Chars)</sub>
+                                </label>
+				<label for="DateOfBirth"> <span>Date Of Birth</span>
+                                    <input type="date" name="dob" required="" id="dob" >
+				</label>
+                                <label for="State"> <span>Your State</span>
+                                    <input type="text" name="state" placeholder="Your State" required="" id="firstName">
+				</label>
+                                <label for="firstName"> <span>Your Country</span>
+                                    <input type="text" name="country" placeholder="Your Country" required="" id="firstName">
+				</label>
+                            <label for="Role"><span>Role</span>
+                                <select name="utype" id="email">
+                                 <option value="#">------------- Select Role ----------</option>
+                                 <option value="Doctor">Doctor</option>
+                                 <option value="Researcher">Researcher</option>
+                                 <option value="Nusre">Nurse</option>
+
+                                </select>
+                                 
+                            </label>
+				<input type="submit" value="" id="submit">
+			</form>
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

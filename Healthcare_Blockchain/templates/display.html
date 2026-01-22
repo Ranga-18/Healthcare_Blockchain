@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+    <style>
+        .table-container {
+          overflow-x: auto; /* Enables horizontal scroll */
+          white-space: nowrap; /* Prevents table from wrapping */
+        }</style> 
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li class="selected">
+				<a href="#">Home</a>
+			</li>
+			
+			<li>
+				<a href="searchdocpage">Search</a>
+			</li>
+            <li>
+				<a href="downloadpage">Download</a>
+			</li>
+                        <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+            <img src="/static/images/o2.jpg" style="height: 320px; width: 920px" alt="">
+			{%if msg%}
+			<h3> {{msg}} </h3>
+		 {%endif%}
+			<h2>Enter the Patient's Details!!</h2>
+                        
+				{%if admindata%}			
+                <form action="docUploadAction" method="post">
+            <h3>Common information</h3>
+            <label for="Patient ID"> <span>Patient ID*</span>
+                <input type="text" name="pid"  id="Patientname"  value="{{admindata[0]}}" readonly/>
+</label>
+            <label for="Patient name"> <span>Patient name*</span>
+                <input type="text" name="pname" value="{{admindata[1]}}" readonly/>
+</label>
+<label for="Date of Birth"> <span>Date of Birth*</span>
+    <input type="text" name="dob" value="{{admindata[2]}}" readonly/>
+</label>
+<label for="Gender"> <span>Gender*</span>
+    <input type="text" name="gen" value="{{admindata[3]}}" readonly/>
+
+</label>
+      
+            <label for="BloodGroup"> <span>Blood group</span>
+                <input type="text" name="bg" value="{{admindata[4]}}" readonly/>
+</label>
+            <label for="aadharnumber"> <span>AADHAR number</span>
+                <input type="text" name="aadharnumber" value="{{admindata[5]}}" readonly/>
+                <span>
+            </label>
+            <label for="mono"> <span>Mobile number</span>
+                <input type="text" name="mono" value="{{admindata[6]}}" readonly/>
+                <span>
+            </label>
+</label
+            <label for="State"> <span>Email id of patient</span>
+                <input type="email" name="state" value="{{admindata[7]}}" readonly/>
+</label>
+            <label for="firstName"> <span>Father name</span>
+                <input type="text" name="fathername" value="{{admindata[8]}}" readonly>
+</label>
+<label for="firstName"> <span>Mother name</span>
+<input type="text" name="mothername" value="{{admindata[9]}}" readonly/>
+</label>
+<label for="firstName"> <span>Marital status</span>
+    <input type="text" name="marriage" value="{{admindata[10]}}" readonly/>
+
+</label>
+<label for="firstName"> <span>Spouse Name</span>
+<input type="text" name="spousename" value="{{admindata[11]}}" readonly/>
+</label>
+<label for="firstName"> <span>Qualification</span>
+<input type="text" name="qualification" value="{{admindata[12]}}" readonly/>
+</label>
+<label for="firstName"> <span>Occupation</span>
+<input type="text" name="occupation" value="{{admindata[13]}}" readonly/>
+</label>
+<label for="firstName"> <span>Diet</span>
+<input type="text" name="diet" value="{{admindata[14]}}" readonly/>
+</label>
+<label for="firstName"> <span>Address</span>
+<input type="text" name="addr" value="{{admindata[15]}}" readonly/>
+</label>
+<label for="firstName"> <span>Takecarer Email</span>
+<input type="text" name="taddr" value="{{admindata[16]}}" readonly/>
+</label>
+<label for="Date of Registeration"> <span>Date of Registeration*</span>
+    <input type="text" name="taddr" value="{{admindata[17]}}" readonly/>
+</label>
+<h3>Clinical Assessment on the Day of visit</h3>
+<label for="date and time of assessment"> <span>date and time of assessment*</span>
+    <input type="text" name="taddr" value="{{admindata[18]}}" readonly/>
+</label>
+<label for="firstName"> <span>Hospital Name</span>
+<input type="text" name="hname" value="{{admindata[19]}}" readonly/>
+</label>
+<label for="firstName"> <span>Hospital id number</span>
+<input type="text" name="hidno" value="{{admindata[20]}}" readonly/>
+</label>
+<label for="firstName"> <span>Doctor Name</span>
+<input type="text" name="dname" value="{{admindata[21]}}" readonly>
+</label>
+<label for="firstName"> <span>Doctor Qualification</span>
+<input type="text" name="dquali" value="{{admindata[22]}}" readonly>
+</label>
+<label for="firstName"> <span>Doctor Id Number</span>
+<input type="text" name="didno" value="{{admindata[23]}}" readonly>
+</label>
+<label for="firstName"> <span>Billing Type</span>
+    <input type="text" name="btype" value="{{admindata[24]}}" readonly>
+</label>
+<label for="firstName"> <span>Patient Type</span>
+    <input type="text" name="ptype" value="{{admindata[25]}}" readonly>
+</label>
+<label for="firstName"> <span>Patient/ Guardian consent</span>
+<input type="text" name="pc" value="{{admindata[26]}}" readonly>
+</label>
+<label for="firstName"> <span>Chief Complaints of Patient</span>
+<input type="text" name="ccp" value="{{admindata[27]}}" readonly>
+</label>
+<label for="firstName"> <span>Clinical History</span>
+<input type="text" name="ch" value="{{admindata[28]}}" readonly>
+</label>
+		{%endif%}	
+    {%if table_data%}
+    <h3>General Previous Examination</h3>
+    <div class="table-container">
+        <table border="2" style="overflow-x: scroll;">
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Height</th>
+                    <th>Weight</th>
+                    <th>Temperature</th>
+                    <th>Pulse Rate</th>
+                    <th>Blood Pressure</th>
+                    <th>Respiratory Rate</th>
+                    <th>Built</th>
+                    <th>Gait</th>
+                    <th>Eye</th>
+                    <th>Nose</th>
+                    <th>Lips</th>
+                    <th>Others</th>
+                    <th>Systemic Examination</th>
+                    <th>Investigations</th>
+                    <th>Diagnosis</th>
+                    <th>Treatment</th>
+                    <th>Prescription</th>
+                    <th>Admitted on</th>
+                    <th>Discharged on</th>
+                    <th>Follow up advice</th>
+                    <th>Total Expenses</th>
+                    <th>Uploaded Date</th>
+                    <th>Uploaded By</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table_data %}
+                    <tr>
+                        {% for item in row %}
+                            <td>{{ item }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {%endif%}
+    <h3>General Examination</h3>
+	<label for="firstName"> <span>Height</span>
+		<input type="text" name="height" placeholder="Height"  id="firstName" required pattern="[0-9]*" />
+	</label>
+	<label for="firstName"> <span>Weight</span>
+		<input type="text" name="weight" placeholder="Weight"  id="firstName" required pattern="[0-9]*"/>
+	</label>
+	<label for="firstName"> <span>Temperature</span>
+		<input type="text" name="temperature" placeholder="temperature"  id="firstName" required pattern="[0-9]*"/>
+	</label>
+	<label for="firstName"> <span>Pulse Rate</span>
+		<input type="text" name="pulserate" placeholder="Pulse Rate"  id="firstName" required pattern="[0-9]*"/>
+	</label>
+	<label for="firstName"> <span>Blood Pressure</span>
+		<input type="text" name="bloodpressure" placeholder="Blood Pressure"  id="firstName" required pattern="[0-9]*"/>
+	</label>
+	<label for="firstName"> <span>Respiratory Rate</span>
+		<input type="text" name="respiratoryrate" placeholder="Respiratory Rate"  id="firstName" required pattern="[0-9]*"/>
+	</label>
+	<h3>local examination:</h3>
+        <label for="firstName"> <span>Built</span>
+		<input type="text" name="Built" placeholder="Built"  id="firstName" required/>
+	</label>
+    <label for="firstName"> <span>Gait</span>
+		<input type="text" name="Gait" placeholder="Gait"  id="firstName" required/>
+	</label>
+    <label for="firstName"> <span>Eye</span>
+		<input type="text" name="Eye" placeholder="Eye"  id="firstName" required/>
+	</label>
+    <label for="firstName"> <span>Nose</span>
+		<input type="text" name="Nose" placeholder="Nose"  id="firstName" required/>
+	</label>
+    <label for="firstName"> <span>Lips</span>
+		<input type="text" name="Lips" placeholder="Lips"  id="firstName" required/>
+	</label>
+    <label for="firstName"> <span>Others</span>
+		<input type="text" name="Others" placeholder="Others"  id="firstName" required/>
+	</label>
+	<label for="firstName"> <span>Systemic Examination</span>
+		<input type="text" name="systemicexamination" placeholder="Systemic Examination"  id="firstName" required/>
+	</label>
+	<label for="firstName"> <span>Investigations</span>
+		<input type="text" name="investigations" placeholder="Investigations"  id="firstName" required />
+	</label>
+	<label for="firstName"> <span>Diagnosis</span>
+		<input type="text" name="diagnosis" placeholder="Diagnosis"  id="firstName" required />
+	</label>
+	<label for="firstName"> <span>Treatment</span>
+		<input type="text" name="treatment" placeholder="Treatment"  id="firstName" required />
+	</label>
+	<label for="firstName"> <span>Prescription</span>
+		<input type="text" name="prescription" placeholder="Prescription"  id="firstName" required />
+	</label>
+	<label for="Admitted on"> <span>Admitted on*</span>
+		<input type="datetime" name="doa"  id="dob" />
+	</label>
+	<label for="Discharged on"> <span>Discharged on*</span>
+		<input type="datetime" name="dod"  id="dob" />
+	</label>
+	<label for="Discharged on"> <span>Follow up advice*</span>
+		<input type="text" name="advice" placeholder="Follow up advice"  id="firstName" required />
+	</label>
+	<label for="Total Expanses"> <span>Total Expanses*</span>
+		<input type="text" name="totexp" placeholder="Total Expanses"  id="firstName" required/>
+	</label>
+				<input type="submit" value="" id="submit">
+			</form>
+                        
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/user.css" type="text/css">
+        <link rel="stylesheet" href="/static/css/log.css" type="text/css">
+</head>
+<body>
+                 
+	<div id="header">
+            <center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li>
+				<a href="/index">Home</a>
+			</li>
+			<li class="selected">
+				<a href="/adminpage">Admin</a>
+			</li>
+			<li class="selected">
+				<a href="/userpage">User</a>
+			</li>
+
+
+		</ul>
+	</div>
+	<div id="section">
+                 <div class="body"> </div>
+		<div class="grad"></div>
+		<div class="header">
+			
+		</div>
+		<br>
+                <div class="login">&nbsp;&nbsp;<h3>Data User Login</h3>
+					{%if msg%}
+					<h3> {{msg}} </h3>
+				 {%endif%}
+				<form action="loginaction" method="post">
+									
+                                    <input type="text" placeholder="User Name" required="" name="uname"><br>
+                                    <input type="password" placeholder="Password" required="" name="pass"><br>
+                                    <label>Select User Type</label><select name="utype">
+                                        <option value="Doctor">Doctor</option>
+										<option value="Researcher">Researcher</option>
+                                        <option value="Nusre">Nurse</option>
+                                    </select><br>
+                                
+                                <input type="image" name="imageField" style="" src="/static/images/b.png"/> 
+                                <a href="signuppage">New User</a>
+                      </form>  
+		</div>
+	</div>
+	<div id="featured">
+		<div>
+			
+		</div>
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

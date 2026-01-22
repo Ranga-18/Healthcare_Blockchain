@@ -1,0 +1,53 @@
+Common information
+
+Patient name: 
+Date of Birth: 
+Gender: 
+Blood group:
+AADHAR number:
+Mobile number:
+Email id of patient: 
+Father name: 
+Mother name:
+Marital status:
+spouse name:
+qualification:
+occupation:(to know occupational diseases, socio-economic status)
+Diet: veg/mixed veg
+Address: 
+Correspondent phone number and mail id:
+date and time  of registration:
+
+
+clinical assessment on the day of visit
+
+date and time of assessment:
+Hospital Name:  Cord road Hospital
+Hospital id number:
+Patient hospital ID number:
+Doctor name and qualification: 
+Doctor ID number:
+billing type:(insurance/non insurance)
+patient type:(regular checkup-(outpatient/inpatient)/Medico legal case/non medico legal case)
+patient/guardian consent:
+chief complaints of patient:
+clinical history:(history of present illness, past medical history, family history,treatment history)
+general examination:
+	height:
+	weight:
+	temperature:
+	pulse rate:
+	blood pressure:
+	respiratory rate:
+	others:(optional)
+local examination:(built, gait, eye, nose, face, lips, others)
+systemic examination:
+investigations:
+Diagnosis:
+treatment and prescription:
+Admitted on:06/01/2019  (if admitted only)
+admitted time:  (if admitted only)
+Discharged on:08/01/2019 (if admitted only)
+Follow up advice:
+Total Expanses:
+

@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>TAFC</title>
+	<link rel="stylesheet" href="/static/css/regi.css" type="text/css">
+</head>
+<body>
+             
+	<div id="header">
+		<center><h1>Secure Sharing of Healthcare Record Using Blockchain </h1></center>
+		<ul>
+			<li >
+				<a href="adminhomepage">owner Home</a>
+			</li>
+			<li>
+				<a href="fileuploadpage">Add Patients</a>
+			</li>
+			<li>
+				<a href="viewfilepage">View Patients</a>
+			</li>
+                      
+                    <li>
+				<a href="Logout">Logout</a>
+			</li>
+		</ul>
+	</div>
+	<div id="body">
+		<div class="content"><br><br><br>
+            <img src="/static/images/up4.jpg" style="height: 320px; width: 920px" alt="">
+			{%if msg%}
+			<h3> {{msg}} </h3>
+		 {%endif%}
+			<h2>Enter the Patient's Details!!</h2>
+                        
+							
+							
+							<form action="searchaction" method="post">
+								<h3>Common information</h3>
+								<label for="Patient ID"> <span>Patient ID*</span>
+									<input type="text" name="pid" placeholder="Patient Id" required="" id="Patientname"  pattern="[0-9]*">
+				</label>
+				
+				<input type="submit" value="Search" id="submit">
+			</form>
+			
+                        
+		</div>
+		
+	</div>
+	<div id="footer">
+		<div>
+			<p>
+				<span>2024 &copy; Mindsoft</span>
+			</p>
+			<ul>
+				<li id="facebook">
+					<a href="#">facebook</a>
+				</li>
+				<li id="twitter">
+					<a href="#">twitter</a>
+				</li>
+				<li id="googleplus">
+					<a href="#">googleplus</a>
+				</li>
+				<li id="rss">
+					<a href="#" >rss</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>
