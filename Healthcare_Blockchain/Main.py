@@ -925,6 +925,7 @@ def UploadAction():
         hname=request.form['hname']
         hidno=request.form['hidno']
         dname=request.form['dname']
+        dquali = request.form['dquali']
         didno=request.form['didno']
         btype=request.form['btype']
         ptype=request.form['ptype']
@@ -956,7 +957,7 @@ def UploadAction():
                 status = pid+" Patient Details Already Exists"
                 break
         if status == "none":
-            data = pid+"#"+pname+"#"+dob+"#"+gen+"#"+bg+"#"+aadharnumber+"#"+mono+"#"+email+"#"+fathername+"#"+mothername+"#"+marriage+"#"+spousename+"#"+qualification+"#"+occupation+"#"+diet+"#"+addr+"#"+taddr+"#"+dor+"#"+doa+"#"+hname+"#"+hidno+"#"+dname+"#"+didno+"#"+btype+"#"+ptype+"#"+pc+"#"+ccp+"#"+ch+"#"+ccp+"#"+str(otp)+"#"+str(currentDate)+"#"+uploadedby+"\n"
+            data = pid+"#"+pname+"#"+dob+"#"+gen+"#"+bg+"#"+aadharnumber+"#"+mono+"#"+email+"#"+fathername+"#"+mothername+"#"+marriage+"#"+spousename+"#"+qualification+"#"+occupation+"#"+diet+"#"+addr+"#"+taddr+"#"+dor+"#"+doa+"#"+hname+"#"+hidno+"#"+dname+"#"+dquali+"#"+didno+"#"+btype+"#"+ptype+"#"+pc+"#"+ch+"#"+ccp+"#"+str(otp)+"#"+str(currentDate)+"#"+uploadedby+"\n"
             saveDataBlockChain(data,"productdata")
             context = "Patient Details saved in Blockchain"
             return render_template('fileuploadpage.html', msg=context)
