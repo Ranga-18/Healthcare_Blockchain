@@ -32,11 +32,14 @@ body {
 	display: block;
 }
 #header ul {
-	margin: 0 auto;
+	/* margin: 0 auto; */
 	overflow: hidden;
 	padding: 15px 0 22px;
 	text-align: center;
-	width: 960px;
+	/* width: 960px; */
+	margin-top: 48px;
+	margin-bottom: 1px;
+	font-size: 22px;
 }
 #header ul li {
 	float: left;
@@ -64,6 +67,8 @@ body {
 }
 #header ul li.selected {
 	background: url(../images/bg-menu.png) no-repeat top center;
+	margin-left: 101px;
+	margin-right: 207px;
 }
 #header ul li.selected a {
 	background: 	url(../images/dots.png) repeat-x left bottom;

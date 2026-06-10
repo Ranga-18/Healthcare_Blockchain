@@ -25,25 +25,29 @@ body {
 	height: 74px;
 	margin: 0 auto 22px;
 	padding: 0;
-	width: 300px;
+	width: 296px;
 }
 #header a.logo img {
 	border: 0;
 	display: block;
 }
 #header ul {
-	margin: 0 auto;
+	margin-left: 31px;
+	margin-top: 65px;
+	color: blue;
+	font-size: 25px;
 	overflow: hidden;
-	padding: 15px 0 22px;
+	padding-left: -1px;
+	/* padding: 15px 0px 19px 0px; */
 	text-align: center;
-	width: 960px;
+	/* width: 960px; */
 }
 #header ul li {
 	float: left;
 	list-style: none;
 	margin: 0 0 0 116px;
-	;
 	padding: 0;
+	/* color: orange; */
 }
 #header ul li:first-child {
 	margin: 0 0 0 15px;
@@ -64,12 +68,14 @@ body {
 }
 #header ul li.selected {
 	background: url(../images/bg-menu.png) no-repeat top center;
+	margin-right: 145px;
+	color: blue;
 }
 #header ul li.selected a {
 	background: 	url(../images/dots.png) repeat-x left bottom;
 }
 #section {
-	background: url(../images/a1.jpg) no-repeat center top;
+	background: url(../images/chemist.png) no-repeat center top;
 	border-bottom: 2px solid #ffe600;
 	height: 571px;
 	margin: 0 0 2px;

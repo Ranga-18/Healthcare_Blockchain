@@ -1,6 +1,8 @@
 
 
 .login{
+	margin-top: 50px;
+	margin-left: 230px;
 	position:absolute;
 	top: calc(50% - 170px);
 	left: calc(4% - 30px);

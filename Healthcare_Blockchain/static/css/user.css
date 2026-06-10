@@ -32,11 +32,16 @@ body {
 	display: block;
 }
 #header ul {
-	margin: 0 auto;
-	overflow: hidden;
+	/* margin: 0 auto; */
+	margin-top: 56px;
+	margin-bottom: 43px;
+	margin-left: 692px;
+	font-size: 29px;
+	/* overflow: hidden; */
 	padding: 15px 0 22px;
 	text-align: center;
 	width: 960px;
+	/* color: blue; */
 }
 #header ul li {
 	float: left;
@@ -46,7 +51,7 @@ body {
 	padding: 0;
 }
 #header ul li:first-child {
-	margin: 0 0 0 15px;
+	margin: 0px 88px 0 -430px;
 }
 #header ul li a {
 	color: #588181;
@@ -72,11 +77,12 @@ body {
 	background: url(../images/u1.jpg) no-repeat center top;
 	border-bottom: 2px solid #ffe600;
 	height: 571px;
-	margin: 0 0 2px;
+	margin-top: 39px;
+	/* margin: 0 0 2px; */
 	padding: 0;
 }
 #section > div {
-	margin: 0 auto;
+	margin-top: 0px auto;
 	padding: 165px 0 0;
 	width: 960px;
 }

@@ -137,7 +137,7 @@ def downloadpage():
     conn.execute(cmd)
     data=conn.fetchone()
     pname=str(data[0])
-    if str(data[1]=="Yes"):
+    if data[1]=="Yes":
         status = "none"
         readDetails('timedata')
         arr = details.split("\n")
@@ -175,125 +175,117 @@ def downloadpage():
 def emkeyverify():
     if request.method == 'POST':
         global details
-        pid=request.form['pid']
-        sk=request.form['sk']
-        #utype=session.get('utype')
+
+        pid = request.form['pid']
+        sk = request.form['sk']
+
         readDetails('productdata')
-        admindata=[]
-        doctordata=[]
-        pname=""
+
+        admindata = []
+        doctordata = []
+        found = False
+
         arr = details.split("\n")
+
+        # Check Admin Data
         for i in range(len(arr)-1):
             array = arr[i].split("#")
-            print("array[29]=",array[29])
-            print("array[31]=",array[31])
-            if pid==array[0] and array[31]=="Admin" and array[29]==str(sk):
-                print("Inside If==1")
-                for j in range(len(array)-1):
-                    admindata.append(array[j])
-            else:
-                print("Inside else==1")
-                msg="Secret Key Not Match"
-                return render_template("askemkey.html",msg=msg)
-        details=""
+
+            print("array[29]=", array[29])
+            print("array[31]=", array[31])
+
+            if pid == array[0] and array[31] == "Admin" and array[29] == str(sk):
+                print("Correct Key Found")
+                admindata = array
+                found = True
+                break
+
+        # If no match found
+        if not found:
+            msg = "Secret Key Not Match"
+            return render_template("askemkey.html", msg=msg)
+
+        # Get Doctor Uploaded Records
+        details = ""
         readDetails('productdatau')
         arr = details.split("\n")
-        n=24
+
         for i in range(len(arr)-1):
             array = arr[i].split("#")
-            
-            
-            
-            if pid==array[0]:
-                print("Inside If==1")
-                for j in range(len(array)-1):
-                    doctordata.append(array[j])
-            else:
-                print("Inside else==1")
-                msg="Secret Key Not Match"
-                return render_template("askemkey.html",msg=msg)
-        
-        table_data = [doctordata[i:i + n] for i in range(0, len(doctordata), n)]
-        print("admindata==",admindata)
-        print("table_data==",table_data)
-        return render_template("emdisplay.html",admindata=admindata,table_data=table_data)
+
+            if pid == array[0]:
+                doctordata.extend(array)
+
+        n = 24
+        table_data = [doctordata[i:i+n] for i in range(0, len(doctordata), n)]
+
+        print("admindata==", admindata)
+        print("table_data==", table_data)
+
+        return render_template("emdisplay.html", admindata=admindata, table_data=table_data)
 
 @app.route('/keyverify',methods=['GET','POST'])
 def keyverify():
+
     if request.method == 'POST':
+
         global details
-        pid=session.get('pid')
-        sk=request.form['sk']
-        utype=session.get('utype')
+
+        pid = session.get('pid')
+        sk = request.form['sk']
+        utype = session.get('utype')
+
         readDetails('productdata')
-        admindata=[]
-        doctordata=[]
-        pname=""
+
+        admindata = []
+        doctordata = []
+
         arr = details.split("\n")
+
+        found = False
+
         for i in range(len(arr)-1):
+
             array = arr[i].split("#")
-            print("array[29]=",array[29])
-            print("array[31]=",array[31])
-            if pid==array[0] and array[31]=="Admin" and array[29]==str(sk):
-                print("Inside If==1")
-                for j in range(len(array)-1):
-                    admindata.append(array[j])
-            else:
-                print("Inside else==1")
-                msg="Secret Key Not Match"
-                return render_template("asksecretkey.html",msg=msg)
+
+            if pid == array[0] and array[31] == "Admin":
+
+                if array[29] == str(sk):
+
+                    for j in range(len(array)-1):
+                        admindata.append(array[j])
+
+                    found = True
+                    break
+
+        if not found:
+            msg = "Secret Key Not Match"
+            return render_template("asksecretkey.html", msg=msg)
+
         details=""
         readDetails('productdatau')
+
         arr = details.split("\n")
-        n=24
+
         for i in range(len(arr)-1):
+
             array = arr[i].split("#")
-            
-            
-            
-            if pid==array[0]:
-                print("Inside If==1")
+
+            if pid == array[0]:
+
                 for j in range(len(array)-1):
                     doctordata.append(array[j])
-            else:
-                print("Inside else==1")
-                msg="Secret Key Not Match"
-                return render_template("asksecretkey.html",msg=msg)
-        
-        table_data = [doctordata[i:i + n] for i in range(0, len(doctordata), n)]
-        print("admindata==",admindata)
-        print("table_data==",table_data)
+
+        table_data = [doctordata[i:i + 24] for i in range(0, len(doctordata), 24)]
+
         if utype=='Doctor':
             return render_template("display.html",admindata=admindata,table_data=table_data)
+
         if utype=='Researcher':
             return render_template("display1.html",table_data=table_data)
+
         if utype=='Nusre':
             return render_template("display2.html",admindata=admindata,table_data=table_data)
-
-
-
-
-@app.route('/userreqpage',methods=['GET','POST'])
-def userreqpage():
-    uname=session.get('uname')
-    cmd="SELECT * FROM request where p_name='"+str(uname)+"' and status !='Yes'"
-    print(cmd)
-    conn.execute(cmd)
-    cursor=conn.fetchall()
-    print("length",len(cursor))
-    results=[]
-    if len(cursor)>0:
-       
-        for row in cursor:
-            print(row)
-            results.append(row[0])
-            results.append(row[1])
-            results.append(row[2])
-            results.append(row[3])
-            results.append(row[4])
-            
-            print("length of row",len(row))
-    return render_template('patreq.html',results=results)
 @app.route('/settimepage',methods=['GET','POST'])
 def settimepage():
     pname=session.get('username')
@@ -487,38 +479,56 @@ def ploginaction1():
 @app.route('/cloginaction',methods=['GET','POST'])
 def cloginaction():
     pid = request.form['pid']
-    session['pid1']=pid
     email = request.form['uname']
+
+    session['pid1'] = pid
+
     readDetails('productdata')
     arr = details.split("\n")
-    status = "none"
-    for i in range(len(arr)-1):
-        array = arr[i].split("#")
-        if array[0] == pid and email == array[16]:
-            username="Caretaker of:"+str(array[1])
-            status = "Welcome "+username
-            break
-    
-    
-    
-    if status != 'none':
-        msg = EmailMessage()
-        otp1 = random.randint(1000,5000)
-        session['otp']=otp1
-        print(otp1)
-        msg.set_content("Login OTP : "+str(otp1))
-        msg['Subject'] = 'OTP'
-        msg['From'] = "poisonousplants2024@gmail.com"
-        msg['To'] = email
-        s = smtplib.SMTP('smtp.gmail.com', 587)
-        s.starttls()
-        s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
-        s.send_message(msg)
-        s.quit()
+
+    caretaker_found = False
+    username = ""
+
+    for row in arr:
+        if row.strip() == "":
+            continue
+
+        array = row.split("#")
+
+        # Safety check for index
+        if len(array) > 16:
+            if array[0] == pid and array[16] == email:
+                username = "Caretaker of: " + str(array[1])
+                caretaker_found = True
+                break
+
+    if caretaker_found:
+
+        otp1 = random.randint(1000, 5000)
+        session['otp'] = otp1
+        print("Generated OTP:", otp1)
+
+        try:
+            msg = EmailMessage()
+            msg.set_content("Login OTP : " + str(otp1))
+            msg['Subject'] = 'OTP'
+            msg['From'] = "poisonousplants2024@gmail.com"
+            msg['To'] = email
+
+            s = smtplib.SMTP('smtp.gmail.com', 587)
+            s.starttls()
+            s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
+            s.send_message(msg)
+            s.quit()
+
+        except Exception as e:
+            print("Email sending error:", e)
+
+        status = "Welcome " + username
         return render_template('cotpScreen.html', msg=status)
+
     else:
-        status= 'login failed'
-        return render_template('careloginpage.html', msg=status)
+        return render_template('careloginpage.html', msg="Login Failed")
 
 @app.route('/ploginaction',methods=['GET','POST'])
 def ploginaction():
@@ -607,115 +617,130 @@ def searchdocaction():
 @app.route('/csendresponse',methods=['GET','POST'])
 def csendresponse():
     global details
+
     pid = request.args.get('pid')
     rid = request.args.get('rid')
+
     readDetails('productdata')
     arr = details.split("\n")
-    skey=""
-    for i in range(len(arr)-1):
-        array = arr[i].split("#")
-        print("array[0]=",array[0])
-        if pid==array[0]:
-            skey=array[29]
+
+    skey = ""
+
+    for row in arr:
+        if row.strip() == "":
+            continue
+
+        array = row.split("#")
+
+        if array[0] == pid:
+            skey = array[29]
             break
-    print("Secret Key==",skey)
-    cmd="SELECT eemail FROM erequest WHERE id='"+str(rid)+"'"
-    conn.execute(cmd)
-    data=conn.fetchone()
-    useremail=str(data[0])
-    print("Useremail===",useremail)
-    msg = EmailMessage()
-    otp = "Your Request is accepeted By Care Taker Your Access Key is:"+str(skey)+" for the patient Id: "+ pid
-    print(otp)
-    msg.set_content(str(otp))
-    msg['Subject'] = 'Access Approval'
-    msg['From'] = "poisonousplants2024@gmail.com"
-    msg['To'] = useremail
-    s = smtplib.SMTP('smtp.gmail.com', 587)
-    s.starttls()
-    s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
-    s.send_message(msg)
-    s.quit()
 
-    cmd="UPDATE erequest set status='Yes' where id='"+str(rid)+"'"
-    print(cmd)
-    print("Inserted Successfully")
-    conn.execute(cmd)
+    print("Secret Key =", skey)
+
+    cmd = "SELECT eemail FROM erequest WHERE id=%s"
+    conn.execute(cmd, (rid,))
+    data = conn.fetchone()
+
+    if not data or not data[0]:
+        print("Email not found")
+        return render_template('carScreen.html', msg="Email not found")
+
+    useremail = data[0]
+    print("Useremail =", useremail)
+
+    try:
+        msg = EmailMessage()
+        msg.set_content("Your Request is accepted By Care Taker. Your Access Key is: " + str(skey) + " for patient Id: " + pid)
+        msg['Subject'] = 'Access Approval'
+        msg['From'] = "poisonousplants2024@gmail.com"
+        msg['To'] = useremail
+
+        s = smtplib.SMTP('smtp.gmail.com', 587)
+        s.starttls()
+        s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
+        s.send_message(msg)
+        s.quit()
+
+    except Exception as e:
+        print("Email sending error:", e)
+
+    conn.execute("UPDATE erequest SET status='Yes' WHERE id=%s", (rid,))
     mydb.commit()
-    cmd="SELECT * FROM erequest where pid='"+str(pid)+"' and status !='Yes'"
-    print(cmd)
-    conn.execute(cmd)
-    cursor=conn.fetchall()
-    print("length",len(cursor))
-    results=[]
-    if len(cursor)>0:
-        for row in cursor:
-            print(row)
-            results.append(row[0])
-            results.append(row[1])
-            results.append(row[2])
-            print("length of row",len(row))
-    status="Logged In"
 
-    return render_template('carScreen.html', msg=status,results=results)
+    conn.execute("SELECT * FROM erequest WHERE pid=%s AND status!='Yes'", (pid,))
+    cursor = conn.fetchall()
+
+    results = []
+    for row in cursor:
+        results.extend(row[:3])
+
+    return render_template('carScreen.html', msg="Logged In", results=results)
 
 @app.route('/sendresponse',methods=['GET','POST'])
 def sendresponse():
     global details
+
     pid = request.args.get('pid')
     rid = request.args.get('rid')
+
     readDetails('productdata')
     arr = details.split("\n")
-    skey=""
-    for i in range(len(arr)-1):
-        array = arr[i].split("#")
-        print("array[0]=",array[0])
-        if pid==array[0]:
-            skey=array[29]
-            break
-    print("Secret Key==",skey)
-    cmd="SELECT email FROM request WHERE id='"+str(rid)+"'"
-    conn.execute(cmd)
-    data=conn.fetchone()
-    useremail=str(data[0])
-    print("Useremail===",useremail)
-    msg = EmailMessage()
-    otp = "Your Request is accepeted By Patient Your Access Key is:"+str(skey)+" for the patient Id: "+ pid
-    print(otp)
-    msg.set_content(str(otp))
-    msg['Subject'] = 'Access Approval'
-    msg['From'] = "poisonousplants2024@gmail.com"
-    msg['To'] = useremail
-    s = smtplib.SMTP('smtp.gmail.com', 587)
-    s.starttls()
-    s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
-    s.send_message(msg)
-    s.quit()
 
-    cmd="UPDATE request set status='Yes' where id='"+str(rid)+"'"
-    print(cmd)
-    print("Inserted Successfully")
-    conn.execute(cmd)
+    skey = ""
+
+    for row in arr:
+        if row.strip() == "":
+            continue
+
+        array = row.split("#")
+
+        if array[0] == pid:
+            skey = array[29]
+            break
+
+    print("Secret Key =", skey)
+
+    cmd = "SELECT email FROM request WHERE id=%s"
+    conn.execute(cmd, (rid,))
+    data = conn.fetchone()
+
+    if not data or not data[0]:
+        print("Email not found")
+        return render_template('patreq.html', msg="Email not found")
+
+    useremail = data[0]
+    print("Useremail =", useremail)
+
+    try:
+        msg = EmailMessage()
+        msg.set_content("Your Request is accepted By Patient. Your Access Key is: " + str(skey) + " for patient Id: " + pid)
+        msg['Subject'] = 'Access Approval'
+        msg['From'] = "poisonousplants2024@gmail.com"
+        msg['To'] = useremail
+
+        s = smtplib.SMTP('smtp.gmail.com', 587)
+        s.starttls()
+        s.login("poisonousplants2024@gmail.com", "wtfghdcknihmbaog")
+        s.send_message(msg)
+        s.quit()
+
+    except Exception as e:
+        print("Email sending error:", e)
+
+    conn.execute("UPDATE request SET status='Yes' WHERE id=%s", (rid,))
     mydb.commit()
-    uname=session.get('uname')
-    cmd="SELECT * FROM request where p_name='"+str(uname)+"' and status !='Yes'"
-    print(cmd)
-    conn.execute(cmd)
-    cursor=conn.fetchall()
-    print("length",len(cursor))
-    results=[]
-    if len(cursor)>0:
-       
-        for row in cursor:
-            print(row)
-            results.append(row[0])
-            results.append(row[1])
-            results.append(row[2])
-            results.append(row[3])
-            results.append(row[4])
-            
-            print("length of row",len(row))
-    return render_template('patreq.html',results=results)
+
+    uname = session.get('uname')
+
+    conn.execute("SELECT * FROM request WHERE p_name=%s AND status!='Yes'", (uname,))
+    cursor = conn.fetchall()
+
+    results = []
+    for row in cursor:
+        results.extend(row[:5])
+
+    return render_template('patreq.html', results=results)
 
 
 
@@ -723,30 +748,49 @@ def sendresponse():
 @app.route('/sendreq',methods=['GET','POST'])
 def sendreq():
     global details
+
     pname = request.args.get('usern')
-    pid=session.get('pid')
-    print("Seleted User==",pname)
-    uname=session.get('uname')
+    pid = session.get('pid')
+    uname = session.get('uname')
+
+    print("Selected User =", pname)
+
     session['pname'] = pname
+
     readDetails('adduser')
     arr = details.split("\n")
-    status = "none"
-    email=""
-    for i in range(len(arr)-1):
-        array = arr[i].split("#")
+
+    email = ""
+
+    for row in arr:
+        if row.strip() == "":
+            continue
+
+        array = row.split("#")
+
         if array[0] == uname:
-            email=array[3]
+            email = array[3]
             break
-    
 
+    # IMPORTANT CHECK
+    if email == "" or email is None:
+        print("Email not found for user:", uname)
+        return render_template('searchdocpage.html', msg="Email not found for user")
 
-    cmd="INSERT INTO request(pid,user_name,email,p_name,secret_key,status) Values('"+str(pid)+"','"+str(uname)+"','"+str(email)+"','"+str(pname)+"','00000','Requested')"
+    cmd = "INSERT INTO request(pid,user_name,email,p_name,secret_key,status) VALUES(%s,%s,%s,%s,%s,%s)"
+    val = (pid, uname, email, pname, '00000', 'Requested')
+
     print(cmd)
-    print("Inserted Successfully")
-    conn.execute(cmd)
+    print("Doctor =", uname)
+    print("Doctor Email =", email)
+    print("Patient =", pname)
+    print("PID =", pid)
+    conn.execute(cmd, val)
     mydb.commit()
-    msg="Request Sent to"+pname
-    return render_template('searchdocpage.html',msg=msg)
+
+    msg = "Request Sent to " + pname
+
+    return render_template('searchdocpage.html', msg=msg)
 
 
 
@@ -896,7 +940,28 @@ def docUploadAction():
 
 
 
-                
+@app.route('/userreqpage', methods=['GET','POST'])
+def userreqpage():
+
+    uname = session.get('uname')
+
+    conn.execute(
+        "SELECT * FROM request WHERE p_name=%s AND status!='Yes'",
+        (uname,)
+    )
+
+    cursor = conn.fetchall()
+
+    results = []
+
+    for row in cursor:
+        results.append(row[0])
+        results.append(row[1])
+        results.append(row[2])
+        results.append(row[3])
+        results.append(row[4])
+
+    return render_template('patreq.html', results=results)     
 
 
 @app.route('/UploadAction',methods=['GET','POST'])
